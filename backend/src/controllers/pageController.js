@@ -64,7 +64,7 @@ const deletePage = asyncHandler(async (req, res) => {
 // @route GET /api/public/pages/:slug
 // Public read - only ever exposes published pages.
 const getPublicPageBySlug = asyncHandler(async (req, res) => {
-  const page = await Page.find({ slug: req.params.slug, status: 'published' });
+  const page = await Page.findOne({ slug: req.params.slug, status: 'published' });
   if (!page) return res.status(404).json({ success: false, message: 'Page not found' });
   res.json({ success: true, page });
 });
